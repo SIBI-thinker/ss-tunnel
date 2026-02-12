@@ -1,0 +1,49 @@
+# SS-Tunnel Server Configuration
+server:
+  # Address to bind the control plane (client connections)
+  bind_addr: "0.0.0.0"
+  control_port: 4443
+
+  # Address for public HTTP tunnel traffic
+  http_port: 9080
+  https_port: 9443
+
+  # TCP tunnel port range
+  tcp_port_range:
+    min: 20000
+    max: 30000
+
+  # Base domain for subdomains (e.g., abc.tunnel.local)
+  base_domain: "tunnel.local"
+
+# Authentication
+auth:
+  enabled: true
+  # Tokens for client authentication (generate with: python -c "import secrets; print(secrets.token_hex(32))")
+  tokens:
+    - "dev-token-change-me-in-production"
+
+# TLS Configuration
+tls:
+  enabled: false
+  cert_file: ""
+  key_file: ""
+
+# Dashboard
+dashboard:
+  enabled: true
+  port: 4444
+  username: "admin"
+  password: "admin"
+
+# Logging
+logging:
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR
+  file: "" # empty = stdout only
+
+# Limits
+limits:
+  max_tunnels_per_client: 10
+  max_connections_per_tunnel: 100
+  request_timeout: 60
+  max_request_size: 104857600 # 100MB

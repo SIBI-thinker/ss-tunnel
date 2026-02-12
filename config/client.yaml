@@ -1,0 +1,40 @@
+# SS-Tunnel Client Configuration
+client:
+  # Server address
+  server_addr: "127.0.0.1"
+  server_port: 4443
+
+  # Authentication token
+  auth_token: "dev-token-change-me-in-production"
+
+  # Auto-reconnect settings
+  reconnect:
+    enabled: true
+    max_retries: 0 # 0 = infinite
+    initial_delay: 1 # seconds
+    max_delay: 30 # seconds
+    backoff_factor: 2
+
+# TLS
+tls:
+  enabled: false
+  verify: true
+  ca_file: ""
+
+# Tunnels to create on connect
+tunnels:
+  - name: "web"
+    proto: "http"
+    local_addr: "127.0.0.1"
+    local_port: 3000
+    subdomain: "" # empty = auto-generated
+
+  # - name: "ssh"
+  #   proto: "tcp"
+  #   local_addr: "127.0.0.1"
+  #   local_port: 22
+  #   remote_port: 0     # 0 = auto-assigned
+
+# Logging
+logging:
+  level: "INFO"
